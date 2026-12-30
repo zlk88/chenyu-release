@@ -6,22 +6,22 @@
   "force": false,
   "android": {
     "com.chenyu.player.tv": {
-      "versionName": "1.0.2",
-      "versionCode": 3,
-      "changelog": "1.0.2：修复加入第二个源后首页分类条重复key导致的闪退（进不去App）；在线更新支持自定义源（蓝奏云直链/任意 version.json），自定义源优先、内置地址兜底",
-      "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.2/chenyu_tv_1.0.2.apk",
+      "versionName": "1.0.1",
+      "versionCode": 2,
+      "changelog": "1.0.1：首页改为分类胶囊行+竖向海报网格，分类条在顶栏中间；四个页面遥控焦点入口统一；修复加入第二个源后首页分类条重复key导致的闪退；在线更新支持自定义源（蓝奏云直链/任意version.json）优先、内置地址兜底",
+      "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.1/chenyu_tv_1.0.1.apk",
       "variants": [
         {
           "maxSdk": 23,
-          "versionName": "1.0.2",
-          "versionCode": 3,
-          "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.2/chenyu_tv_legacy_1.0.2.apk"
+          "versionName": "1.0.1",
+          "versionCode": 2,
+          "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.1/chenyu_tv_legacy_1.0.1.apk"
         },
         {
           "maxSdk": 999,
-          "versionName": "1.0.2",
-          "versionCode": 3,
-          "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.2/chenyu_tv_1.0.2.apk"
+          "versionName": "1.0.1",
+          "versionCode": 2,
+          "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.1/chenyu_tv_1.0.1.apk"
         }
       ]
     }
