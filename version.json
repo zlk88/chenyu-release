@@ -1,27 +1,27 @@
 {
-  "versionName": "1.0.1",
-  "versionCode": 2,
-  "changelog": "手机版 1.0.1\n· 修复局域网互传：安卓6/7设备点下载必失败（调用了高版本系统接口）、手机点下载前30~40秒毫无反应（旧下载栈超时）、浏览器访问 8099 打不开、对方收到0字节文件\n· 接收的文件改存到 /sdcard/Chenyu/Transfer，文件管理器和电脑都能直接看到\n· 历史记录每一条都可点：直接打开文件所在文件夹并定位到它；没有可用的文件管理器时自动复制完整路径\n· 本机地址优先取 WiFi 网卡，不再显示连不上的虚拟网卡 IP",
-  "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.1/chenyu_phone_1.0.1.apk",
+  "versionName": "1.0.2",
+  "versionCode": 3,
+  "changelog": "手机版 1.0.2\n· 在线更新改走蓝奏云：App 自动把蓝奏云分享链接换成真实直链下载，界面上有进度条和百分比，可取消\n· 接收的文件存到 /sdcard/Chenyu/Transfer，历史记录点一条直接定位到所在文件夹\n· 修复局域网互传：安卓6/7 点下载必失败、手机点下载前 30~40 秒无反应、浏览器打不开、对方收到 0 字节",
+  "apkUrl": "https://sheji500.lanzouq.com/iDFFf4ldzrpg",
   "force": false,
   "android": {
     "com.chenyu.player.tv": {
-      "versionName": "1.0.2",
-      "versionCode": 3,
-      "changelog": "1.0.2\n· 修复局域网互传：安卓6平板/盒子点下载必失败（NoSuchMethodError getContentLengthLong）、手机点下载前30~40秒无反应、浏览器打开 8099 打不开、对方收到0字节空文件\n· 接收文件改存 /sdcard/Chenyu/Transfer，可用文件管理器/电脑直接取文件\n· 历史记录每条可点：直接跳到文件所在文件夹定位；无文件管理器时自动复制完整路径\n· 本机地址优先 WiFi 网卡，避免显示连不上的虚拟网卡 IP",
-      "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.2/chenyu_tv_1.0.2.apk",
+      "versionName": "1.0.3",
+      "versionCode": 4,
+      "changelog": "1.0.3\n· 在线更新改走蓝奏云：自动解析蓝奏云分享链接拿真实直链，下载有进度条/百分比、可取消，解析失败自动回落 GitHub\n· 接收文件存 /sdcard/Chenyu/Transfer，历史记录点一条直接跳到文件所在文件夹\n· 修复局域网互传：安卓6平板下载必失败、手机下载前30~40秒无响应、浏览器打不开、0字节空文件\n· 本机地址优先 WiFi 网卡",
+      "apkUrl": "https://sheji500.lanzouq.com/ioNZQ4ldz9ng",
       "variants": [
         {
           "maxSdk": 23,
-          "versionName": "1.0.2",
-          "versionCode": 3,
-          "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.2/chenyu_tv_legacy_1.0.2.apk"
+          "versionName": "1.0.3",
+          "versionCode": 4,
+          "apkUrl": "https://sheji500.lanzouq.com/i89iP4ldyu6j"
         },
         {
           "maxSdk": 999,
-          "versionName": "1.0.2",
-          "versionCode": 3,
-          "apkUrl": "https://github.com/zlk88/chenyu-release/releases/download/v1.0.2/chenyu_tv_1.0.2.apk"
+          "versionName": "1.0.3",
+          "versionCode": 4,
+          "apkUrl": "https://sheji500.lanzouq.com/ioNZQ4ldz9ng"
         }
       ]
     }
