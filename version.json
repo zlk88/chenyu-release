@@ -1,27 +1,27 @@
 {
-  "versionName": "1.0.2",
-  "versionCode": 3,
-  "changelog": "手机版 1.0.2\n· 在线更新改走蓝奏云：App 自动把蓝奏云分享链接换成真实直链下载，界面上有进度条和百分比，可取消\n· 接收的文件存到 /sdcard/Chenyu/Transfer，历史记录点一条直接定位到所在文件夹\n· 修复局域网互传：安卓6/7 点下载必失败、手机点下载前 30~40 秒无反应、浏览器打不开、对方收到 0 字节",
-  "apkUrl": "https://sheji500.lanzouq.com/iDFFf4ldzrpg",
+  "versionName": "1.0.3",
+  "versionCode": 4,
+  "changelog": "手机版 1.0.3\n· 新增离线缓存：详情页「缓存」按钮弹出这条线路的全部选集（默认全选），想下哪几集就下哪几集\n· 底部导航新增「缓存」菜单，可在 偏好设置 → 隐私与交互 里隐藏\n· 缓存文件用 App 自带播放器播放，支持倍速、字幕、画中画、后台播放\n· m3u8 分片 4 路并发、直链大文件 4 连接分段，前台服务常驻通知，锁屏切后台不断\n· 修复缓存完成后提示文件不存在、列表显示 0 B 的问题",
+  "apkUrl": "https://sheji500.lanzouq.com/iE0o54lg1maf",
   "force": false,
   "android": {
     "com.chenyu.player.tv": {
       "versionName": "1.0.3",
       "versionCode": 4,
       "changelog": "1.0.3\n· 在线更新改走蓝奏云：自动解析蓝奏云分享链接拿真实直链，下载有进度条/百分比、可取消，解析失败自动回落 GitHub\n· 接收文件存 /sdcard/Chenyu/Transfer，历史记录点一条直接跳到文件所在文件夹\n· 修复局域网互传：安卓6平板下载必失败、手机下载前30~40秒无响应、浏览器打不开、0字节空文件\n· 本机地址优先 WiFi 网卡",
-      "apkUrl": "https://sheji500.lanzouq.com/ioNZQ4ldz9ng",
+      "apkUrl": "https://sheji500.lanzouq.com/ivifz4lg1tmj",
       "variants": [
         {
           "maxSdk": 23,
           "versionName": "1.0.3",
           "versionCode": 4,
-          "apkUrl": "https://sheji500.lanzouq.com/i89iP4ldyu6j"
+          "apkUrl": "https://sheji500.lanzouq.com/iLSPC4lg1png"
         },
         {
           "maxSdk": 999,
           "versionName": "1.0.3",
           "versionCode": 4,
-          "apkUrl": "https://sheji500.lanzouq.com/ioNZQ4ldz9ng"
+          "apkUrl": "https://sheji500.lanzouq.com/ivifz4lg1tmj"
         }
       ]
     }
