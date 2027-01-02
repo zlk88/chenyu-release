@@ -35,6 +35,11 @@
     }
   }
 
+  function sleepMs(ms) {
+    // 宿主把 setTimeout 映射成"立即执行回调 + 线程等待"，这里只借它做退避延时
+    setTimeout(function () {}, ms || 0);
+  }
+
   function isOk(status) {
     return status >= 200 && status < 300;
   }
@@ -383,15 +388,22 @@
       var attempts = [];
 
       // 官方链路（App 同款）：audiobookpay 拿 token → KuwoDES → mobi.s 直链
-      try {
-        var official = await fetchOfficialAudio(rid);
-        if (official && official.url && String(official.url).indexOf('http') === 0) {
-          log('audio 官方直链 ' + String(official.url).slice(0, 80) + ' (' + official.duration + 's)');
-          return { url: official.url, headers: { 'User-Agent': 'okhttp/3.10.0' } };
+      // 官方 token 服务第一次常常回「登录已过期」，同一集紧接着重取就正常，
+      // 所以官方链路自己重试 3 次，别直接掉到后面的备用通道（备用通道本身就是坏的）。
+      var official = null;
+      for (var oa = 1; oa <= 3; oa++) {
+        try {
+          official = await fetchOfficialAudio(rid);
+          if (official && official.url && String(official.url).indexOf('http') === 0) {
+            log('audio 官方直链(' + oa + '/3) ' + String(official.url).slice(0, 80) + ' (' + official.duration + 's)');
+            return { url: official.url, headers: { 'User-Agent': 'okhttp/3.10.0' } };
+          }
+          attempts.push({ channel: 'official', response: official });
+        } catch (e0) {
+          attempts.push({ channel: 'official', error: String((e0 && e0.message) || e0) });
+          log('audio 官方链路失败(' + oa + '/3): ' + String((e0 && e0.message) || e0).slice(0, 120));
         }
-        attempts.push({ channel: 'official', response: official });
-      } catch (e0) {
-        attempts.push({ channel: 'official', error: String((e0 && e0.message) || e0) });
+        await sleepMs(700 * oa);
       }
 
       // 备用：旧 Edge 中转
