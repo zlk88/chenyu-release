@@ -208,17 +208,17 @@
         var batch = [];
         for (var k = 0; k < CONCURRENCY && page <= pageCount; k++) batch.push(page++);
 
-        var res = await Promise.all(
-          batch.map(function (p) {
-            return fetchPageWithRetry(bookId, p)
-              .then(function (r) {
-                return { page: p, r: r };
-              })
-              .catch(function (e) {
-                return { page: p, e: e };
-              });
-          })
-        );
+        // 逐页串行抓：宿主把 async/await 抹成同步调用后，.then/.catch 链会直接报
+        // 「not a function」，所以不用 Promise 并发写法，改成普通的 try/catch 循环。
+        var res = [];
+        for (var b = 0; b < batch.length; b++) {
+          var pg = batch[b];
+          try {
+            res.push({ page: pg, r: await fetchPageWithRetry(bookId, pg) });
+          } catch (e1) {
+            res.push({ page: pg, e: e1 });
+          }
+        }
 
         var end = false;
         for (var j = 0; j < res.length; j++) {
@@ -299,7 +299,14 @@
       var data = o.data || {};
       if (data.error) throw new Error(String(data.error) + ',完整返回值: ' + JSON.stringify(o));
       if (!data.url) throw new Error('未找到音频URL,完整返回值: ' + JSON.stringify(o));
-      return String(data.url);
+      // 宿主约定：audio 必须返回 { url, headers } 对象，返回裸字符串会让 App 当成「没拿到地址」
+      return {
+        url: String(data.url),
+        headers: {
+          'User-Agent': SESSION_UA,
+          Referer: 'https://m.lrts.me/',
+        },
+      };
     },
   });
 })();
