@@ -94,4 +94,27 @@
     log('[酷我] ' + label + ' ' + books.length + ' 本');
     return books;
   };
+  // 全部专区合并成一条「推荐」流，首页默认用它，避免单专区只有 3 本太空
+  globalThis.__rec_kw_all = function (params) {
+    var p = params || {};
+    var page = Math.max(1, Number(p.page) || 1);
+    var limit = Math.max(1, Number(p.limit) || 20);
+    var feed = fetchFeed();
+    var out = [], seen = {};
+    for (var i = 0; i < feed.length; i++) {
+      var z = feed[i];
+      if (!z) continue;
+      var books = toBooks(z.child);
+      for (var j = 0; j < books.length; j++) {
+        var b = books[j];
+        // 导航占位项（全部分类/排行榜之类）的 albumId 不是数字，直接跳过
+        if (!/^\d+$/.test(String(b.albumId)) || !(b.count > 0)) continue;
+        if (seen[b.id]) continue;
+        seen[b.id] = 1;
+        out.push(b);
+      }
+    }
+    var start = (page - 1) * limit;
+    return out.slice(start, start + limit);
+  };
 })();
