@@ -6,7 +6,7 @@
     {
       "id": "kuwo",
       "name": "酷我听书",
-      "version": "2027-01-02-3",
+      "version": "2027-01-02-4",
       "script": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/kuwo.js",
       "recScript": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/kuwo-rank.js",
       "enabled": true,
@@ -52,7 +52,7 @@
     {
       "id": "lrts",
       "name": "懒人听书",
-      "version": "2027-01-02-3",
+      "version": "2027-01-02-4",
       "script": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/lrts.js",
       "recScript": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/lrts-rank.js",
       "enabled": true,
