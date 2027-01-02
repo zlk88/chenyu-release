@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "辰语听书源",
+  "updated": "2026-12",
+  "sources": [
+    {
+      "id": "kuwo",
+      "name": "酷我听书",
+      "version": "2026-12-1",
+      "script": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/kuwo.js",
+      "enabled": true
+    },
+    {
+      "id": "lrts",
+      "name": "懒人听书",
+      "version": "2026-12-1",
+      "script": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/lrts.js",
+      "enabled": true
+    }
+  ]
+}
