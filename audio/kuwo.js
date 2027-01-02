@@ -163,7 +163,13 @@
       'kwapp=1', 'op=query', 'action=play', 'ids=' + rid,
       'checkpoint=0', 'freemode=0', 'jfencv=user%2Candroid_id'
     ].join('&');
-    var r1 = await http.get(apUrl, { headers: { 'User-Agent': 'okhttp/3.10.0' }, timeoutMs: 15000 });
+    var r1;
+    try {
+      r1 = await http.get(apUrl.replace('http://', 'https://'), { headers: { 'User-Agent': 'okhttp/3.10.0' }, timeoutMs: 12000 });
+    } catch (ehttps) {
+      log('audiobookpay https 失败，改走 http: ' + String((ehttps && ehttps.message) || ehttps).slice(0, 80));
+      r1 = await http.get(apUrl, { headers: { 'User-Agent': 'okhttp/3.10.0' }, timeoutMs: 12000 });
+    }
     if (!isOk(r1.status)) throw new Error('audiobookpay HTTP ' + r1.status);
     var j1 = tryParseJson(r1.body);
     var song = (j1 && j1.songs && j1.songs[String(rid)]) || null;
@@ -422,25 +428,19 @@
         attempts.push({ channel: 'edge-kuwo-play', error: String((e && e.message) || e) });
       }
 
-      // 备用：第三方 kuwo.php
-      var qualities = qualityOrder(quality);
-      for (var i = 0; i < qualities.length; i++) {
-        try {
-          var r2 = await http.get(PLAY_HOST + '/kuwo.php', {
-            params: { type: qualities[i], rid: rid },
-            timeoutMs: 5000,
-          });
-          var d2 = tryParseJson(r2.body);
-          if (isOk(r2.status) && d2 && d2.add && String(d2.add).indexOf('http') === 0) {
-            return { url: String(d2.add) };
-          }
-          attempts.push({ channel: 'kuwo.php', quality: qualities[i], status: r2.status, response: d2 });
-        } catch (e2) {
-          attempts.push({ channel: 'kuwo.php', quality: qualities[i], error: String((e2 && e2.message) || e2) });
-        }
+      // 第三方 kuwo.php 通道已确认 503、也不再使用，直接去掉
+      log('audio 全通道失败: ' + JSON.stringify(attempts).slice(0, 300));
+      // 只给一句人话，别把兜底通道（Edge/旧中转）的报错原文当结论甩给用户
+      var lastMsg = '';
+      for (var i2 = 0; i2 < attempts.length; i2++) {
+        var a2 = attempts[i2];
+        var m2 = String(a2.error || (a2.response && (a2.response.msg || a2.response.message)) || '');
+        if (m2) { lastMsg = m2; break; }
       }
-
-      throw new Error('未找到音频URL,完整返回值: ' + JSON.stringify(attempts));
+      var isPay = /登录|过期|会员|svip/i.test(lastMsg);
+      throw new Error(isPay
+        ? '这集是酷我付费/会员内容，或者酷我这次没给直链，换一集或换个源试试'
+        : '酷我这集没取到音频地址，重试一下或换一集');
     },
   });
 })();
