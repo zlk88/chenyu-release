@@ -6,11 +6,17 @@
     {
       "id": "kuwo",
       "name": "酷我听书",
-      "version": "2027-01-02-1",
+      "version": "2027-01-02-2",
       "script": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/kuwo.js",
       "recScript": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/kuwo-rank.js",
       "enabled": true,
       "recommenders": [
+        {
+          "id": "all",
+          "name": "推荐",
+          "entry": "__rec_kw_all",
+          "desc": "全站混排推荐"
+        },
         {
           "id": "xima",
           "name": "喜马爆款",
@@ -46,7 +52,7 @@
     {
       "id": "lrts",
       "name": "懒人听书",
-      "version": "2027-01-02-1",
+      "version": "2027-01-02-2",
       "script": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/lrts.js",
       "recScript": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/lrts-rank.js",
       "enabled": true,
