@@ -1,0 +1,159 @@
+{
+  "version": 2,
+  "name": "辰语听书源",
+  "updated": "2027-01-02",
+  "sources": [
+    {
+      "id": "kuwo",
+      "name": "酷我听书",
+      "version": "2027-01-02-3",
+      "script": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/kuwo.js",
+      "recScript": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/kuwo-rank.js",
+      "enabled": true,
+      "recommenders": [
+        {
+          "id": "all",
+          "name": "推荐",
+          "entry": "__rec_kw_all",
+          "desc": "全站混排推荐"
+        },
+        {
+          "id": "xima",
+          "name": "喜马爆款",
+          "entry": "__rec_kw_zone",
+          "desc": "喜马拉雅爆款有声剧"
+        },
+        {
+          "id": "male_free",
+          "name": "男频限免",
+          "entry": "__rec_kw_zone",
+          "desc": "男频限时免费"
+        },
+        {
+          "id": "female_free",
+          "name": "女频限免",
+          "entry": "__rec_kw_zone",
+          "desc": "女频限时免费"
+        },
+        {
+          "id": "changting",
+          "name": "畅听爆款",
+          "entry": "__rec_kw_zone",
+          "desc": "畅听热门爆款"
+        },
+        {
+          "id": "qidian",
+          "name": "起点专区",
+          "entry": "__rec_kw_zone",
+          "desc": "起点中文网改编"
+        }
+      ]
+    },
+    {
+      "id": "lrts",
+      "name": "懒人听书",
+      "version": "2027-01-02-3",
+      "script": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/lrts.js",
+      "recScript": "https://cdn.jsdelivr.net/gh/zlk88/chenyu-release@main/audio/lrts-rank.js",
+      "enabled": true,
+      "recommenders": [
+        {
+          "id": "hot",
+          "name": "热门听书",
+          "entry": "__rec_lrts_rank",
+          "desc": "全站按人气排序"
+        },
+        {
+          "id": "latest",
+          "name": "最近更新",
+          "entry": "__rec_lrts_rank",
+          "desc": "最近更新的作品"
+        },
+        {
+          "id": "fantasy",
+          "name": "玄幻奇幻",
+          "entry": "__rec_lrts_rank",
+          "desc": "异世玄幻、奇幻魔幻"
+        },
+        {
+          "id": "romance",
+          "name": "现代言情",
+          "entry": "__rec_lrts_rank",
+          "desc": "总裁、豪门等现代言情"
+        },
+        {
+          "id": "urban",
+          "name": "都市传说",
+          "entry": "__rec_lrts_rank",
+          "desc": "现代都市超现实题材"
+        },
+        {
+          "id": "timetravel",
+          "name": "穿越架空",
+          "entry": "__rec_lrts_rank",
+          "desc": "穿越元素的古言/仙侠"
+        },
+        {
+          "id": "ancient",
+          "name": "古代言情",
+          "entry": "__rec_lrts_rank",
+          "desc": "古代背景言情"
+        },
+        {
+          "id": "mystery",
+          "name": "悬疑推理",
+          "entry": "__rec_lrts_rank",
+          "desc": "悬疑、推理、探案"
+        },
+        {
+          "id": "wuxia",
+          "name": "武侠仙侠",
+          "entry": "__rec_lrts_rank",
+          "desc": "修仙、江湖纷争"
+        },
+        {
+          "id": "campus",
+          "name": "青春校园",
+          "entry": "__rec_lrts_rank",
+          "desc": "青春校园题材"
+        },
+        {
+          "id": "history",
+          "name": "历史幻想",
+          "entry": "__rec_lrts_rank",
+          "desc": "历史背景幻想"
+        },
+        {
+          "id": "scifi",
+          "name": "科幻空间",
+          "entry": "__rec_lrts_rank",
+          "desc": "科幻、未来题材"
+        },
+        {
+          "id": "gaming",
+          "name": "网游竞技",
+          "entry": "__rec_lrts_rank",
+          "desc": "网游、竞技题材"
+        },
+        {
+          "id": "military",
+          "name": "热血军事",
+          "entry": "__rec_lrts_rank",
+          "desc": "军事、热血题材"
+        },
+        {
+          "id": "business",
+          "name": "官场商战",
+          "entry": "__rec_lrts_rank",
+          "desc": "官场、商战题材"
+        },
+        {
+          "id": "acg",
+          "name": "次元专区",
+          "entry": "__rec_lrts_rank",
+          "desc": "二次元、轻小说改编"
+        }
+      ]
+    }
+  ]
+}
