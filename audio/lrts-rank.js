@@ -85,7 +85,9 @@
         var o = JSON.parse(resp.body);
         if (o.status !== 0) throw new Error(String(o.msg || ('接口错误 status=' + o.status)));
         var books = toBooks(o.books);
-        if (!books.length) throw new Error('该分类暂无书籍');
+        // 空页＝这个分类/这一页没有内容了，交给 App 当"到底了"处理，
+        // 不要抛异常，否则页面会把 JS 堆栈当报错红字显示出来。
+        if (!books.length) return [];
         return books;
       } catch (e) {
         lastError = e;
