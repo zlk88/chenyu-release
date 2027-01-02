@@ -213,11 +213,14 @@
         var res = [];
         for (var b = 0; b < batch.length; b++) {
           var pg = batch[b];
+          var got = null;
           try {
-            res.push({ page: pg, r: await fetchPageWithRetry(bookId, pg) });
+            got = await fetchPageWithRetry(bookId, pg);
           } catch (e1) {
-            res.push({ page: pg, e: e1 });
+            got = null;
           }
+          if (got && got.list) res.push({ page: pg, r: got });
+          else res.push({ page: pg, e: 'page ' + pg + ' failed' });
         }
 
         var end = false;
